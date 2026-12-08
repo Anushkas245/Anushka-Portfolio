@@ -1,446 +1,147 @@
-S<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Anushka | Portfolio</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/scrollreveal"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f0ea">
+  <meta name="description" content="Anushka Salkar — AI/ML and software developer focused on LLM evaluation, Python, C# and ASP.NET Core.">
+  <title>Anushka Salkar — AI & Software Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-.profile-img {
-  width: 250px;
-  height: 250px;
-  object-fit: cover;
-  border-radius: 8px;     /* Slightly curved edges */
-  display: block;
-  margin: 2rem auto;      /* Horizontally center */
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Optional shadow */
-}
-
-    :root {
-      --lilac: #c8a2c8;
-      --bg-light: #ffffff;
-      --bg-dark: #1c1b29;
-      --text-light: #f1f1f1;
-      --text-dark: #1c1b29;
-      --accent: #b47eb3;
-    }
-    * {
-      margin: 0; padding: 0;
-      box-sizing: border-box;
-      font-family: 'Poppins', sans-serif;
-      scroll-behavior: smooth;
-    }
-    body {
-      background: var(--bg-light);
-      color: var(--text-dark);
-      transition: all 0.4s ease;
-    }
-    body.dark {
-      background: var(--bg-dark);
-      color: var(--text-light);
-    }
-    header {
-      position: sticky; top: 0;
-      z-index: 999;
-      background: var(--lilac);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1rem 2rem;
-      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-    }
-    header h1 {
-      font-weight: 700;
-    }
-    nav a {
-      margin: 0 0.8rem;
-      text-decoration: none;
-      color: #fff;
-      position: relative;
-    }
-    nav a::after {
-      content: '';
-      height: 2px;
-      width: 0;
-      background: white;
-      position: absolute;
-      left: 0; bottom: -4px;
-      transition: 0.3s;
-    }
-    nav a:hover::after {
-      width: 100%;
-    }
-    .toggle-btn {
-      background: none;
-      border: none;
-      cursor: pointer;
-      font-size: 1.5rem;
-    }
-    .bulb {
-      animation: blink 1s infinite alternate;
-    }
-    @keyframes blink {
-      from { filter: brightness(100%); }
-      to { filter: brightness(150%); }
-    }
-    section {
-      padding: 4rem 2rem;
-      max-width: 1000px;
-      margin: auto;
-    }
-    .hero {
-      text-align: center;
-    }
-    .hero h2 {
-      font-size: 2rem;
-      margin-top: 1rem;
-    }
-
-    .btn {
-      background: var(--lilac);
-      border: none;
-      padding: 0.6rem 1.2rem;
-      color: white;
-      cursor: pointer;
-      margin-top: 1rem;
-      border-radius: 25px;
-    }
-    h2.section-title {
-      text-align: center;
-      margin-bottom: 2rem;
-      font-size: 1.8rem;
-      border-bottom: 2px solid var(--lilac);
-      display: inline-block;
-    }
-    .about {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 2rem;
-      align-items: center;
-    }
-    .about img {
-      width: 180px;
-      border-radius: 15px;
-    }
-    .skills, .projects, .certifications, .education, .languages, .contact, .footer {
-      text-align: center;
-    }
-    .skills-category {
-    margin-bottom: 2rem; /* Adds vertical spacing between each skill section */
-    }
-    .skills-grid, .project-cards {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      justify-content: center;
-    }
-
-    /* Container */
-.container {
-  max-width: 900px; /* Increase width here */
-  margin: 0 auto;
-  padding: 0 20px;
-}
-
-/* Education Card */
-.card {
-  background-color: #ffffff;
-  padding: 25px;
-  border-radius: 16px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-  margin-bottom: 30px;
-  transition: transform 0.3s ease;
-  width: 100%; /* Full width inside the container */
-}
-
-    .card {
-      background: rgba(200, 162, 200, 0.1);
-      padding: 1rem;
-      border-radius: 15px;
-      width: 250px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    }
-    .card:hover {
-      transform: scale(1.03);
-      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
-    }
-#contact {
-  padding: 60px 20px;
-  background-color: #f9f9f9;
-  text-align: center;
-}
-
-.section-title {
-  font-size: 2em;
-  margin-bottom: 10px;
-}
-
-.contact-container {
-  display: inline-block;
-  text-align: left;
-  padding: 20px 30px;
-  border-radius: 12px;
-  background: #fff;
-  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
-  margin-top: 20px;
-}
-
-.contact-item {
-  display: flex;
-  align-items: center;
-  margin: 12px 0;
-  gap: 8px;
-}
-
-.label {
-  font-weight: bold;
-  min-width: 100px;
-}
-
-.value {
-  font-family: monospace;
-  color: #333;
-  word-break: break-word;
-}
-
-.value:hover {
-  text-decoration: underline;
-}
-
-a.value {
-  color: #0073b1;
-  text-decoration: none;
-}
-
-
-    .footer {
-      padding: 1rem;
-      background: var(--lilac);
-      color: white;
-    }
-    
-    @media (max-width: 768px) {
-      nav {
-        display: none;
-      }
-    }
+    :root{--paper:#f4f0ea;--ink:#1c1b1a;--muted:#77716b;--line:#d9d2c9;--plum:#8d6688;--plum-dark:#684c66;--white:#fffdfa;--serif:Georgia,'Times New Roman',serif;--sans:'DM Sans',sans-serif;--display:Manrope,sans-serif;--mono:'DM Mono',monospace}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button{font:inherit}
+    .grain{position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.15'/%3E%3C/svg%3E")}
+    .shell{width:min(1160px,calc(100% - 64px));margin:auto}.topbar{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(244,240,234,.92);backdrop-filter:blur(14px);z-index:10}.brand{font:800 15px var(--display);letter-spacing:-.04em}.brand span{color:var(--plum)}.nav{display:flex;gap:30px;align-items:center}.nav a{font:500 12px var(--mono);color:#625c56;transition:color .2s}.nav a:hover{color:var(--plum-dark)}.nav-cta{border:1px solid var(--ink);padding:11px 15px;border-radius:2px;color:var(--ink)!important}.menu-btn{display:none;background:none;border:0;font-size:22px}
+    .hero{min-height:690px;padding:104px 0 90px;display:grid;grid-template-columns:1.35fr .65fr;gap:48px;align-items:center}.eyebrow,.kicker{font:500 10px var(--mono);letter-spacing:.17em;text-transform:uppercase;color:var(--plum-dark)}.eyebrow{display:flex;align-items:center;gap:12px}.eyebrow:before{content:"";width:34px;height:1px;background:var(--plum)}h1{font:800 clamp(64px,9vw,122px)/.92 var(--display);letter-spacing:-.09em;margin:30px 0 26px}h1 .surname{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:-.08em;color:var(--plum)}.hero-copy{max-width:560px;color:#625d57;font-size:16px;line-height:1.85}.hero-copy strong{color:var(--ink);font-weight:600}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}.btn{display:inline-flex;align-items:center;gap:13px;padding:14px 18px;font:500 11px var(--mono);letter-spacing:.04em;border:1px solid var(--ink);transition:.25s}.btn.primary{background:var(--ink);color:var(--white)}.btn:hover{transform:translateY(-3px);box-shadow:5px 5px 0 var(--plum)}.btn .arrow{font-size:16px}.hero-aside{position:relative;max-width:340px;justify-self:end;width:100%}.portrait-frame{aspect-ratio:4/5;background:#ded4ce;overflow:hidden;position:relative}.portrait-frame img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.78);mix-blend-mode:multiply}.portrait-frame:after{content:"";position:absolute;inset:12px;border:1px solid rgba(255,255,255,.55);pointer-events:none}.portrait-note{display:flex;justify-content:space-between;margin-top:14px;font:10px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.1em}.orbit{position:absolute;width:88px;height:88px;border:1px solid var(--plum);border-radius:50%;right:-28px;top:-30px;display:grid;place-items:center;background:var(--paper);color:var(--plum-dark);font:10px var(--mono);text-align:center;line-height:1.5;transform:rotate(12deg)}
+    .ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:17px 0;overflow:hidden;white-space:nowrap;color:var(--muted);font:10px var(--mono);letter-spacing:.15em;text-transform:uppercase}.ticker-track{display:flex;justify-content:space-around;gap:30px}.ticker b{color:var(--plum);font-weight:400}
+    section.content{padding:112px 0;border-bottom:1px solid var(--line)}.section-head{display:grid;grid-template-columns:180px 1fr;gap:30px;margin-bottom:54px}.section-index{font:11px var(--mono);color:var(--plum-dark);letter-spacing:.12em}.section-title{font:700 clamp(36px,5vw,60px)/1.05 var(--display);letter-spacing:-.065em;margin:0}.section-intro{font-size:15px;line-height:1.9;color:#69635d;max-width:650px;margin:18px 0 0}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px}.about-text{font:clamp(21px,2.4vw,29px)/1.5 var(--serif);letter-spacing:-.025em}.about-text em{color:var(--plum);font-weight:400}.facts{border-top:1px solid var(--line)}.fact{display:grid;grid-template-columns:125px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}.fact-label{font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.fact-value{font-size:13px;line-height:1.7}
+    .experience{display:grid;grid-template-columns:180px 1fr;gap:30px;padding:30px 0;border-top:1px solid var(--line)}.experience:last-child{border-bottom:1px solid var(--line)}.date{font:11px var(--mono);color:var(--muted);line-height:1.8}.exp-title{font:700 22px var(--display);letter-spacing:-.04em;margin:0}.exp-org{color:var(--plum-dark);font-size:13px;margin:6px 0 16px}.exp-points{margin:0;padding-left:18px;color:#69635d;font-size:13px;line-height:1.9}.placement{margin-top:24px;padding:22px 24px;background:#ebe4dc;display:flex;justify-content:space-between;gap:20px;align-items:center}.placement strong{font:600 14px var(--display)}.placement span{font:10px var(--mono);color:var(--plum-dark);text-transform:uppercase;letter-spacing:.12em}
+    .project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.project{background:var(--white);border:1px solid var(--line);padding:28px;min-height:285px;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:transform .25s,border-color .25s}.project:hover{transform:translateY(-5px);border-color:var(--plum)}.project-top{display:flex;justify-content:space-between;align-items:center}.project-no{font:10px var(--mono);color:var(--plum)}.project-type{font:9px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.12em}.project h3{font:700 25px var(--display);letter-spacing:-.05em;margin:30px 0 10px}.project p{font-size:13px;line-height:1.8;color:#716a64;margin:0;max-width:480px}.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:22px}.tag{font:9px var(--mono);padding:6px 8px;border:1px solid var(--line);color:#6c655e}.project-link{margin-top:auto;padding-top:25px;font:10px var(--mono);color:var(--plum-dark);display:inline-flex;align-items:center;gap:8px}.project-link:hover{gap:14px}.ongoing{margin-top:18px;padding:24px 28px;border:1px dashed #b7a8b3;display:flex;justify-content:space-between;gap:24px;align-items:center}.ongoing h3{margin:0 0 7px;font:600 17px var(--display)}.ongoing p{margin:0;color:var(--muted);font-size:12px;line-height:1.7}.status{white-space:nowrap;font:10px var(--mono);color:var(--plum-dark);letter-spacing:.1em;text-transform:uppercase}
+    .skills-layout{display:grid;grid-template-columns:1fr 1fr;gap:60px}.skill-group{border-top:1px solid var(--line);padding:20px 0}.skill-group h3{font:10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--plum-dark);margin:0 0 17px}.skill-list{display:flex;flex-wrap:wrap;gap:9px}.skill{font:12px var(--sans);padding:9px 12px;background:#ebe5de;color:#514b45}
+    .edu-list{border-top:1px solid var(--line)}.edu{display:grid;grid-template-columns:180px 1fr auto;gap:25px;align-items:center;padding:25px 0;border-bottom:1px solid var(--line)}.edu-year{font:11px var(--mono);color:var(--muted)}.edu h3{font:600 18px var(--display);margin:0 0 5px}.edu p{font-size:12px;color:var(--muted);margin:0}.edu-score{font:11px var(--mono);color:var(--plum-dark);text-align:right}
+    .cert-grid{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}.cert{padding:22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:130px}.cert .issuer{font:9px var(--mono);color:var(--plum-dark);letter-spacing:.12em;text-transform:uppercase}.cert h3{font:600 16px var(--display);letter-spacing:-.03em;margin:13px 0 7px}.cert p{font-size:11px;color:var(--muted);margin:0;line-height:1.6}
+    .contact-panel{background:#262321;color:#f5f0e9;padding:58px;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end}.contact-panel .kicker{color:#c5a5c1}.contact-panel h2{font:700 clamp(42px,6vw,76px)/.98 var(--display);letter-spacing:-.07em;margin:18px 0}.contact-panel p{color:#bdb5ad;font-size:13px;line-height:1.8;max-width:470px}.contact-links{display:flex;flex-direction:column;gap:13px;align-items:flex-start}.contact-links a{font:11px var(--mono);color:#e4d9e2;border-bottom:1px solid #6d5d6b;padding-bottom:5px}.footer{padding:25px 0;display:flex;justify-content:space-between;gap:20px;font:10px var(--mono);color:var(--muted);letter-spacing:.05em}
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:translateY(0)}.back-top{position:fixed;bottom:22px;right:22px;width:42px;height:42px;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center;z-index:8;opacity:0;pointer-events:none;transition:.2s}.back-top.show{opacity:1;pointer-events:auto}
+    @media(max-width:800px){.shell{width:min(100% - 40px,620px)}.nav{display:none;position:absolute;top:77px;left:0;right:0;background:var(--paper);padding:24px 22px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:20px}.nav.open{display:flex}.menu-btn{display:block}.hero{grid-template-columns:1fr;gap:55px;padding:78px 0}.hero-aside{justify-self:start;width:min(78%,330px);margin-left:8px}.hero{min-height:auto}.section-head{grid-template-columns:1fr;gap:15px;margin-bottom:38px}section.content{padding:80px 0}.about-grid,.skills-layout{grid-template-columns:1fr;gap:35px}.experience{grid-template-columns:1fr;gap:10px}.project-grid{grid-template-columns:1fr}.edu{grid-template-columns:1fr auto;gap:8px}.edu-year{grid-column:1/-1}.contact-panel{grid-template-columns:1fr;padding:35px 27px}.contact-links{margin-top:12px}.ticker-track{justify-content:flex-start;min-width:760px;animation:marquee 24s linear infinite}.placement{align-items:flex-start;flex-direction:column}.ongoing{align-items:flex-start;flex-direction:column}.footer{flex-direction:column}}
+    @media(max-width:430px){.shell{width:calc(100% - 32px)}h1{font-size:61px}.hero-copy{font-size:14px}.cert-grid{grid-template-columns:1fr}.fact{grid-template-columns:100px 1fr}.project{padding:23px}.portrait-frame{aspect-ratio:5/5}.orbit{width:72px;height:72px;right:-20px}.btn{padding:12px 13px;font-size:10px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+    @keyframes marquee{to{transform:translateX(-35%)} 
   </style>
 </head>
 <body>
-  <header>
-    <h2>Anushka Salkar</h2>
-    <nav>
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#resume">Resume</a>
-      <a href="#contact">Contact</a>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="topbar shell">
+    <a class="brand" href="#home">AS<span>.</span></a>
+    <nav class="nav" id="site-nav" aria-label="Main navigation">
+      <a href="#about">ABOUT</a><a href="#experience">EXPERIENCE</a><a href="#work">WORK</a><a href="#skills">SKILLS</a><a href="#education">EDUCATION</a><a class="nav-cta" href="#contact">LET'S TALK ↗</a>
     </nav>
-    <button class="toggle-btn" onclick="toggleTheme()">
-      <span class="bulb">💡</span>
-    </button>
+    <button class="menu-btn" id="menu-btn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
   </header>
 
-<section id="home" class="hero">
-  <h2>Hello, I'm Anushka</h2>
-  <p>MCA student at Sanjivani University | Passionate about Tech, Learning, and Building Smart Solutions.</p>
-<img src="https://raw.githubusercontent.com/Anushkas245/Anushka-Portfolio/main/images/profilelinkedin.jpeg" alt="Avatar" class="profile-img">
-  <br/>
-  <!-- <button class="btn">Download Resume 📄</button> -->
-</section>
-
-
-  <section id="about" style="padding: 3rem 1.5rem; background-color: #f7f7f7; color: #333; font-family: 'Segoe UI', sans-serif;">
-  <div style="max-width: 900px; margin: auto;">
-    <h2 style="font-size: 2rem; margin-bottom: 1rem; color: #222;">About Me</h2>
-    <p style="font-size: 1rem; line-height: 1.8;">
-      I am a fresher Computer Science graduate (2024–25) and currently pursuing my MCA at <strong>Sanjivani University</strong>.
-      I have a solid foundation in programming and problem-solving, and I’m driven by a strong passion for building impactful and efficient software solutions.
-    </p>
-    <p style="font-size: 1rem; line-height: 1.8; margin-top: 1rem;">
-      With a mindset rooted in curiosity, creativity, and continuous learning, I enjoy exploring how technology can be used to solve real-world problems.
-      I approach every project not just as a task, but as an opportunity to innovate and grow.
-    </p>
-    <p style="font-size: 1rem; line-height: 1.8; margin-top: 1rem;">
-      My technical skill set includes <strong>C#</strong>, <strong>Python</strong>, <strong>Java</strong>, <strong>SQL</strong>, <strong>HTML</strong>, <strong>CSS</strong>,
-      and <strong>Data Structures & Algorithms</strong>.
-      I have developed multiple projects including an <strong>E-commerce Website for a Bakery</strong>, <strong>Student Report Card Generator</strong>,
-      <strong>Expense Tracker</strong>, <strong>ATM Simulation System</strong>, and a <strong>Grade Checker</strong> — each reflecting my ability to apply my skills in practical and meaningful ways.
-    </p>
-    <p style="font-size: 1rem; line-height: 1.8; margin-top: 1rem;">
-      I am eager to contribute to challenging environments, collaborate with passionate teams, and continue evolving as a software developer in this ever-changing tech landscape.
-    </p>
-  </div>
-</section>
-
-<!-- Education Section -->
-<section id="education" class="section">
-  <div class="container">
-    <h2 class="section-title">🎓 Education</h2>
-
-    <div class="card">
-      <h3 class="card-title">Master of Computer Applications (MCA)</h3>
-      <p class="card-subtitle">Sanjivani University</p>
-      <p class="card-info">Pursuing | 2025 – 2027</p>
-    </div>
-
-    <div class="card">
-      <h3 class="card-title">Bachelor of Science in Computer Science (BSc CS)</h3>
-      <p class="card-subtitle">Padmashri Vikhe Patil College, Pravaranagar</p>
-      <p class="card-info">Graduated: 2024 | CGPA: 8.89</p>
-    </div>
-  </div>
-</section>
-
-
-<section id="skills">
-  <h2 class="section-title">Skills</h2>
-
-  <div class="skills-category">
-    <h3>Programming Languages</h3>
-    <div class="skills-grid">
-      <div class="card">C#</div>
-      <div class="card">Python</div>
-      <div class="card">Java</div>
-      <div class="card">SQL</div>
-      <div class="card">C</div>
-    </div>
-  </div>
-
-  <div class="skills-category">
-    <h3>Web Development</h3>
-    <div class="skills-grid">
-      <div class="card">HTML CSS </div>
-      <div class="card">JavaScript</div>
-      <div class="card">Bootstrap</div>
-    </div>
-  </div>
-
-  <div class="skills-category">
-    <h3>CS Fundamentals</h3>
-    <div class="skills-grid">
-      <div class="card">DSA</div>
-      <div class="card">OOP'S</div>
-      <div class="card">Windows Forms (C# Desktop Applications)</div>
-    </div>
-  </div>
-  <div class="skills-category">
-    <h3>Libraries & Frameworks</h3>
-    <div class="skills-grid">
-      <div class="card">OpenCV</div>
-      <div class="card">face_recognition (Python)</div>
-      <div class="card">PdfSharp (C#)</div>
-      <div class="card">ASP.NET Core MVC (Learning)
-</div>
-    </div>
-  </div>
-  <div class="skills-category">
-    <h3>Communication Languages</h3>
-    <div class="skills-grid">
-      <div class="card">English (Fluent)</div>
-      <div class="card">German (Beginner)</div>
-    </div>
-  </div>
-
-  <div class="skills-category">
-    <h3>Tools & Platforms</h3>
-    <div class="skills-grid">
-      <div class="card">Git & GitHub</div>
-      <div class="card">VS Code & Visual Studios</div>
-    </div>
-  </div>
-</section>
-
-
-  <section id="projects">
-    <h2 class="section-title">Projects</h2>
-    <div class="project-cards">
-      <div class="card">
-        <h3>E-Commerce Website for Bakery HTML, CSS, JS, Bootstrap</h3>
-        <p>Created a responsive bakery shop website with product listings, a shopping cart system, and
-        intuitive design</p>
-        <a href="https://github.com/Anushkas245?tab=repositories">GitHub</a> | <a href="https://github.com/Anushkas245?tab=repositories">Demo</a>
+  <main id="home">
+    <div class="shell hero">
+      <div>
+        <div class="eyebrow">AI / ML & SOFTWARE DEVELOPMENT</div>
+        <h1>ANUSHKA<br><span class="surname">SALKAR.</span></h1>
+        <p class="hero-copy">I build thoughtful software at the intersection of <strong>AI, data, and application development</strong> — from evaluating language model outputs to building Python and .NET applications.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#work">EXPLORE MY WORK <span class="arrow">↗</span></a>
+          <a class="btn" href="mailto:anushkasalkar245@gmail.com">GET IN TOUCH <span class="arrow">↗</span></a>
+        </div>
       </div>
-      <div class="card">
-        <h3>Smart Task Manager</h3>
-        <p>A responsive ASP.NET Core MVC web app to manage daily tasks with priority labels, due dates, and completion tracking.</p>
-        <a href="https://github.com/Anushkas245?tab=repositories">GitHub</a> | <a href="https://github.com/Anushkas245?tab=repositories">Demo</a>
-      </div>
-      <div class="card">
-        <h3>Student Report Card Generator C# (Windows Forms)</h3>
-        <p>Developed a desktop application to calculate and generate student report cards with grades and
-        percentage, including PDF export using PdfSharp</p>
-        <a href="https://github.com/Anushkas245/StudentReportCardGenerator">GitHub</a> | <a href="https://github.com/Anushkas245/StudentReportCardGenerator">Demo</a>
-      </div>
-      <div class="card">
-        <h3>Expense Tracker with Python + Tailwind CSS</h3>
-        <p>Developed an expense tracker web app with basic AI logic for budget suggestions and a clean
-        Tailwind-based user interface</p>
-        <a href="https://github.com/Anushkas245?tab=repositories">GitHub</a> | <a href="https://github.com/Anushkas245?tab=repositories">Demo</a>
-      </div>
-      <div class="card">
-        <h3>URL Shortener</h3>
-        <p>Built A simple, functional URL Shortener web application developed using C# and ASP.NET Core MVC. This project lets users generate short, shareable links that redirect to full URLs</p>
-        <a href="https://github.com/Anushkas245/UrlShortener-MVC">GitHub</a> | <a href="https://github.com/Anushkas245/UrlShortener-MVC">Demo</a>
-      </div>
-      
+      <aside class="hero-aside">
+        <div class="orbit">CURIOUS<br>BY DESIGN<br>✳</div>
+        <div class="portrait-frame"><img src="images/profilelinkedin.jpeg" alt="Portrait of Anushka Salkar"></div>
+        <div class="portrait-note"><span>Based in Maharashtra, India</span><span>01 / 01</span></div>
+      </aside>
     </div>
-  </section>
+    <div class="ticker"><div class="ticker-track"><span>PYTHON <b>✳</b></span><span>LLM EVALUATION <b>✳</b></span><span>C# / .NET <b>✳</b></span><span>DATA-DRIVEN APPS <b>✳</b></span><span>ASP.NET CORE <b>✳</b></span><span>PYTHON <b>✳</b></span></div></div>
 
-<section id="resume">
-  <h2 class="section-title">Resume</h2>
-  <p>Click the button below to view or download my resume:</p>
+    <section class="content shell" id="about">
+      <div class="section-head reveal"><div class="section-index">01 / ABOUT</div><div><h2 class="section-title">A little about<br>what I do.</h2><p class="section-intro">A computer science graduate pursuing an MCA, with practical experience in LLM post-training evaluation and application development.</p></div></div>
+      <div class="about-grid">
+        <p class="about-text reveal">I enjoy turning ideas into <em>useful, working applications.</em> My interests span AI-assisted workflows, backend development, data handling, and building clear experiences around technology.</p>
+        <div class="facts reveal">
+          <div class="fact"><div class="fact-label">Currently</div><div class="fact-value">MCA student at Sanjivani University (2025–2027)</div></div>
+          <div class="fact"><div class="fact-label">Experience</div><div class="fact-value">LLM Post-Training Intern at Ethara AI (Feb–May 2026)</div></div>
+          <div class="fact"><div class="fact-label">Focus</div><div class="fact-value">AI/ML workflows, Python, C#, ASP.NET Core MVC and SQL</div></div>
+          <div class="fact"><div class="fact-label">Open to</div><div class="fact-value">Software development internships and entry-level opportunities</div></div>
+        </div>
+      </div>
+    </section>
 
-  <a href="https://anushkas245.github.io/Anushka-Portfolio/resume.pdf" 
-     target="_blank" 
-     download 
-     class="resume-download-link">
-    <button class="btn resume-btn">
-      📄 Download Resume
-    </button>
-  </a>
-</section>
+    <section class="content shell" id="experience">
+      <div class="section-head reveal"><div class="section-index">02 / EXPERIENCE</div><div><h2 class="section-title">Experience &<br>milestones.</h2><p class="section-intro">Practical exposure and a placement milestone, presented clearly without overstating either.</p></div></div>
+      <article class="experience reveal">
+        <div class="date">FEB 2026 — MAY 2026<br>INTERNSHIP</div>
+        <div><h3 class="exp-title">LLM Post-Training Intern</h3><div class="exp-org">Ethara AI</div><ul class="exp-points"><li>Evaluated LLM-generated responses for quality, relevance, accuracy, and instruction adherence.</li><li>Performed data annotation and response-quality assessments within post-training workflows.</li><li>Created and refined prompts for model testing and identified response-quality issues.</li></ul></div>
+      </article>
+      <div class="placement reveal"><strong>Selected through college campus placements — Savantis Solutions LLC</strong><span>Campus placement selection</span></div>
+    </section>
 
-<section id="contact">
-  <h2 class="section-title">Contact</h2>
-  <p>Let's connect! ✉️</p>
+    <section class="content shell" id="work">
+      <div class="section-head reveal"><div class="section-index">03 / SELECTED WORK</div><div><h2 class="section-title">Projects with<br>a purpose.</h2><p class="section-intro">A focused selection of projects that demonstrate application development, data workflows, and practical problem-solving.</p></div></div>
+      <div class="project-grid">
+        <article class="project reveal"><div class="project-top"><span class="project-no">01</span><span class="project-type">AI / DATA ANALYTICS</span></div><h3>InsightForge</h3><p>An interactive business data analyst dashboard for exploring sales KPIs, revenue, profit, product performance, and regional trends, with an AI-assisted natural-language question workflow and management summaries.</p><div class="tags"><span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">Pandas</span><span class="tag">LLM</span></div><a class="project-link" href="https://github.com/Anushkas245/InsightForge" target="_blank" rel="noreferrer">VIEW REPOSITORY ↗</a></article>
+        <article class="project reveal"><div class="project-top"><span class="project-no">02</span><span class="project-type">BACKEND / AUTOMATION</span></div><h3>Bulk Certificate Generator</h3><p>A bulk certificate-generation application built with an API-driven backend and a data-management and PDF-generation stack.</p><div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">SQLite</span><span class="tag">SQLAlchemy</span><span class="tag">ReportLab</span></div><a class="project-link" href="https://github.com/Anushkas245/bulk-certificate-generator" target="_blank" rel="noreferrer">VIEW REPOSITORY ↗</a></article>
+        <article class="project reveal"><div class="project-top"><span class="project-no">03</span><span class="project-type">WEB APPLICATION</span></div><h3>URL Shortener</h3><p>A C# and ASP.NET Core MVC web application that creates shorter, shareable URLs and handles redirection, using MVC structure, routing, and database integration.</p><div class="tags"><span class="tag">C#</span><span class="tag">ASP.NET Core MVC</span><span class="tag">SQL</span></div><a class="project-link" href="https://github.com/Anushkas245/UrlShortener-MVC" target="_blank" rel="noreferrer">VIEW REPOSITORY ↗</a></article>
+        <article class="project reveal"><div class="project-top"><span class="project-no">04</span><span class="project-type">RESEARCH / DATA</span></div><h3>ECG & HRV Feature Exploration</h3><p>Exploration of an ECG/HRV dataset, including structured feature extraction and a data dictionary to support downstream machine-learning workflows.</p><div class="tags"><span class="tag">Python</span><span class="tag">Feature Engineering</span><span class="tag">Healthcare Data</span></div><a class="project-link" href="https://www.kaggle.com/anushkasalkar" target="_blank" rel="noreferrer">VIEW KAGGLE PROFILE ↗</a></article>
+      </div>
+      <div class="ongoing reveal"><div><h3>Currently building — StyleStock AI</h3><p>An in-progress enterprise-style application exploring C#/.NET, backend workflows, and AI-assisted functionality. Not presented as a completed or publicly released project.</p></div><div class="status">IN PROGRESS ↗</div></div>
+    </section>
 
-  <div class="contact-container">
-    <div class="contact-item">
-      <span class="label">📧 Email:</span>
-      <span class="value">anushkasalkar245@gmail.com</span>
-    </div>
-    <div class="contact-item">
-      <span class="label">💼 LinkedIn:</span>
-      <a class="value" href="https://www.linkedin.com/in/anushkas245/" target="_blank">linkedin.com/in/anushkas245</a>
-    </div>
-    <div class="contact-item">
-      <span class="label">👨‍💻 GitHub:</span>
-      <a class="value" href="https://github.com/anushkas245" target="_blank">github.com/anushkas245</a>
-    </div>
-  </div>
-</section>
+    <section class="content shell" id="skills">
+      <div class="section-head reveal"><div class="section-index">04 / TOOLKIT</div><div><h2 class="section-title">Tools I work<br>with.</h2><p class="section-intro">A practical toolkit across programming, backend development, AI workflows, and data handling.</p></div></div>
+      <div class="skills-layout">
+        <div>
+          <div class="skill-group reveal"><h3>Programming</h3><div class="skill-list"><span class="skill">C#</span><span class="skill">Python</span><span class="skill">Java</span><span class="skill">SQL</span><span class="skill">JavaScript</span></div></div>
+          <div class="skill-group reveal"><h3>Backend & Web</h3><div class="skill-list"><span class="skill">ASP.NET Core MVC</span><span class="skill">FastAPI</span><span class="skill">HTML</span><span class="skill">CSS</span><span class="skill">Bootstrap</span></div></div>
+        </div>
+        <div>
+          <div class="skill-group reveal"><h3>AI & Data</h3><div class="skill-list"><span class="skill">LLM Evaluation</span><span class="skill">Prompt Engineering</span><span class="skill">Machine Learning</span><span class="skill">Data Annotation</span><span class="skill">Feature Engineering</span><span class="skill">OpenCV</span></div></div>
+          <div class="skill-group reveal"><h3>Databases & Tools</h3><div class="skill-list"><span class="skill">SQL</span><span class="skill">SQLite</span><span class="skill">SQLAlchemy</span><span class="skill">Git & GitHub</span><span class="skill">Streamlit</span><span class="skill">Google Colab</span><span class="skill">Windows Forms</span><span class="skill">ReportLab</span></div></div>
+        </div>
+      </div>
+    </section>
 
+    <section class="content shell" id="education">
+      <div class="section-head reveal"><div class="section-index">05 / EDUCATION</div><div><h2 class="section-title">Learning by<br>building.</h2><p class="section-intro">A computer science foundation, currently extended through postgraduate study.</p></div></div>
+      <div class="edu-list reveal">
+        <div class="edu"><div class="edu-year">2025 — 2027</div><div><h3>Master of Computer Applications</h3><p>Sanjivani University · Pursuing</p></div><div class="edu-score">MCA</div></div>
+        <div class="edu"><div class="edu-year">2022 — 2025</div><div><h3>B.Sc. Computer Science</h3><p>Padmashri Vikhe Patil College, Loni</p></div><div class="edu-score">8.89 CGPA</div></div>
+      </div>
+    </section>
 
+    <section class="content shell" id="certifications">
+      <div class="section-head reveal"><div class="section-index">06 / CERTIFICATIONS</div><div><h2 class="section-title">Credentials.</h2><p class="section-intro">Selected certifications relevant to cloud, AI, and software development.</p></div></div>
+      <div class="cert-grid reveal">
+        <article class="cert"><div class="issuer">Amazon Web Services · 2026</div><h3>AWS Certified Cloud Practitioner</h3><p>Issued Dec 6, 2026 · Valid through Dec 6, 2029</p></article>
+        <article class="cert"><div class="issuer">IBM SkillsBuild · 2026</div><h3>Artificial Intelligence Fundamentals</h3><p>AI fundamentals credential</p></article>
+        <article class="cert"><div class="issuer">freeCodeCamp & Microsoft · 2025</div><h3>Foundational C# with Microsoft</h3><p>Programming fundamentals</p></article>
+        <article class="cert"><div class="issuer">Hope Foundation & Bajaj Finserv</div><h3>Advanced Python</h3><p>Python training</p></article>
+      </div>
+    </section>
 
-  <footer class="footer">
-    <p>© 2025 Anushka Salkar</p>
-  </footer>
-
+    <section class="shell" id="contact" style="padding:80px 0 35px">
+      <div class="contact-panel reveal">
+        <div><div class="kicker">HAVE A ROLE OR PROJECT IN MIND?</div><h2>Let's build<br>something useful.</h2><p>I'm open to software development internships and entry-level opportunities across AI/ML and application development.</p></div>
+        <div class="contact-links"><a href="mailto:anushkasalkar245@gmail.com">ANUSHKASALKAR245@GMAIL.COM ↗</a><a href="https://www.linkedin.com/in/anushkas245/" target="_blank" rel="noreferrer">LINKEDIN ↗</a><a href="https://github.com/Anushkas245" target="_blank" rel="noreferrer">GITHUB ↗</a></div>
+      </div>
+      <footer class="footer"><span>© <span id="year"></span> ANUSHKA SALKAR</span><span>DESIGNED WITH INTENTION · BUILT WITH CODE</span></footer>
+    </section>
+  </main>
+  <a class="back-top" id="back-top" href="#home" aria-label="Back to top">↑</a>
   <script>
-    function toggleTheme() {
-      document.body.classList.toggle('dark');
-    }
-
-    ScrollReveal().reveal('section', {
-      delay: 100,
-      duration: 1000,
-      origin: 'bottom',
-      distance: '30px',
-      reset: true
-    });
+    const menuButton=document.getElementById('menu-btn');
+    const nav=document.getElementById('site-nav');
+    menuButton.addEventListener('click',()=>{const open=nav.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open));menuButton.textContent=open?'×':'☰';});
+    nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{nav.classList.remove('open');menuButton.setAttribute('aria-expanded','false');menuButton.textContent='☰';}));
+    document.getElementById('year').textContent=new Date().getFullYear();
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+    const backTop=document.getElementById('back-top');window.addEventListener('scroll',()=>backTop.classList.toggle('show',window.scrollY>600),{passive:true});
   </script>
 </body>
 </html>
